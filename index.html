@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MELBET CRASH</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#000;color:#fff;display:flex;justify-content:center}
+.app{width:100%;max-width:420px;background:#141414;min-height:100vh;display:flex;flex-direction:column}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#1c1c1c;border-bottom:1px solid #282828}
+.log{background:#2b2b2b;color:#eee;border:0;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.reg{background:#facc15;color:#111;border:0;border-radius:6px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer;margin-left:4px}
+.dep{background:#22c55e;color:#052e16;border:0;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:900;cursor:pointer}
+.chip{display:flex;align-items:center;gap:6px;background:#0f291a;border:1px solid #16a34a;padding:4px 8px;border-radius:8px;font-size:12px;font-weight:800;color:#4ade80}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px 60px}
+.card{background:#1b1b1b;border:1px solid #2b2b2b;border-radius:9px;overflow:hidden;cursor:pointer}
+.card.hot{border-color:#facc15}
+.th{height:82px;display:flex;align-items:center;justify-content:center;font-weight:900;background:#222;font-size:14px}
+.th.cr{background:radial-gradient(#423209,#1a160c);color:#facc15;font-size:18px}
+.mt{padding:6px 8px;display:flex;justify-content:space-between;font-size:12px;color:#ccc}
+.nav{position:fixed;bottom:0;width:100%;max-width:420px;display:grid;grid-template-columns:repeat(6,1fr);background:#181818;border-top:1px solid #262626;padding:6px 2px;font-size:10px;color:#999;text-align:center;z-index:20}
+.mod{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.mbox{width:100%;max-width:330px;background:#1c1d21;border:1px solid #333;border-radius:13px;padding:15px}
+.mbox h3{font-size:15px;color:#facc15;margin-bottom:10px}
+.mbox input{width:100%;background:#111;border:1px solid #333;color:#fff;padding:9px;border-radius:8px;margin-bottom:8px;font-size:13px}
+.acts{display:flex;gap:8px}.acts button{flex:1;padding:8px;border:0;border-radius:8px;font-weight:800;cursor:pointer}
+.tst{position:fixed;top:52px;left:50%;transform:translateX(-50%);background:#14532d;border:1px solid #22c55e;color:#dcfce7;padding:6px 13px;border-radius:99px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:80;white-space:nowrap}
+.tst.warn{background:#7f1d1d;border-color:#ef4444;color:#fee2e2}.tst.win{background:#78350f;border-color:#fbbf24;color:#fef3c7}.tst.on{opacity:1}
+.hb{display:flex;gap:8px;padding:6px 10px;background:#141516;font-size:12px;font-weight:700;overflow:hidden}
+.stg{position:relative;height:210px;margin:6px 8px;border-radius:12px;border:1px solid #262728;overflow:hidden;background:#09080f}
+canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;padding-top:16px}
+.ml{font-size:44px;font-weight:800}.ml.fl{color:#ff2a4b}
+.sb{font-size:12px;color:#ff2a4b;font-weight:800}
+.pw{position:absolute;top:9px;right:9px;z-index:9;background:#0f172ae6;border:1.5px solid #38bdf8;border-radius:9px;padding:5px 9px;text-align:center;cursor:pointer}
+.bp{background:#1b1c1d;margin:5px 8px;border-radius:12px;padding:8px 10px;border:1px solid #262728}
+.br{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;align-items:center}
+.ab{display:flex;justify-content:space-between;background:#0e0e0e;border:1px solid #2c2d30;border-radius:99px;padding:4px 10px;font-weight:700;font-size:14px;margin-bottom:5px}
+.ab button{background:0;border:0;color:#9ca3af;font-size:17px;cursor:pointer}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pr button{background:#141516;border:0;border-radius:99px;color:#9ca3af;font-size:11px;padding:3px;cursor:pointer}
+.mb{height:58px;border-radius:12px;border:1px solid #55e02d;background:#28a909;color:#fff;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.mb.cn{background:#cb011a;border-color:#ff4d63}.mb.co{background:#d97706;border-color:#fbbf24}.mb.lk{background:#27272a;border-color:#3f3f46;color:#a1a1aa;cursor:not-allowed}.mb span{font-size:12px}
+.ft{margin:6px 8px 10px;background:#1b1c1d;border-radius:12px;padding:9px;flex:1;font-size:12px;color:#9ca3af}
+.bh,.bi{display:grid;grid-template-columns:1.2fr 1fr .7fr 1fr;padding:4px 5px;font-size:11px}
+.bh{color:#71717a;border-bottom:1px solid #262728;margin-top:6px}.bh span:nth-child(n+2),.bi div:nth-child(n+2){text-align:right}
+.bl{max-height:145px;overflow-y:auto}.bi{margin-top:3px;border-radius:7px;background:#121315}.bi.ok{background:#0d2617;border:1px solid #166534}.bi.ok div:last-child{color:#4ade80;font-weight:700}
+</style>
+</head>
+<body>
+<div class="tst" id="tst">Notice</div>
+<div class="app">
+<section id="v1" style="flex:1;display:flex;flex-direction:column">
+  <div class="top">
+    <b>MELBET 🇧🇩</b>
+    <div id="gBox"><button class="log" onclick="openM('lMod')">Log in</button><button class="reg" onclick="openM('lMod')">Registration</button></div>
+    <div id="uBox" class="chip hide"><span id="hBal">0.00</span> BDT <button class="dep" onclick="openM('dMod')">+ Deposit</button></div>
+  </div>
+  <div style="padding:8px 12px;font-size:12px;font-weight:800;background:#181818">FAST GAMES</div>
+  <div class="grid">
+    <div class="card hot" onclick="goCrash()"><div class="th cr">CRASH ✈️</div><div class="mt"><span>Crash</span><b style="color:#fb923c">🔥 BEST</b></div></div>
+    <div class="card" onclick="wip()"><div class="th">CRYSTAL</div><div class="mt"><span>Crystal</span><b style="color:#fb923c">🔥 BEST</b></div></div>
+    <div class="card" onclick="wip()"><div class="th">SOLITAIRE</div><div class="mt"><span>Solitaire</span><b>BEST</b></div></div>
+    <div class="card" onclick="wip()"><div class="th">GEMS MINES</div><div class="mt"><span>Gems</span><b>MAX</b></div></div>
+    <div class="card" onclick="wip()"><div class="th">21 CARDS</div><div class="mt"><span>21</span><b>DEMO</b></div></div>
+    <div class="card" onclick="wip()"><div class="th">BURNING HOT</div><div class="mt"><span>Hot</span><b>NEW</b></div></div>
+  </div>
+  <div class="nav"><div onclick="wip()">⚽<br>Sports</div><div onclick="wip()">🍒<br>Casino</div><div onclick="wip()">♠️<br>Live</div><div style="color:#fff">🎲<br>Games</div><div onclick="wip()">⭐<br>Fav</div><div onclick="wip()">☰<br>Menu</div></div>
+</section>
+<section id="v2" class="hide" style="flex:1;display:flex;flex-direction:column">
+  <div class="top">
+    <div><button class="log" onclick="back()">← MELBET</button><b style="color:#e51937;font-style:italic;font-size:17px">Aviator</b></div>
+    <div style="display:flex;align-items:center;gap:6px"><span style="color:#28a909;font-weight:800"><span id="bal">0.00</span> <small style="color:#9ca3af">BDT</small></span><button class="dep" onclick="openM('dMod')">+ Deposit</button></div>
+  </div>
+  <div class="hb" id="hb"><span style="color:#34b4ff">1.88x</span><span style="color:#913ef8">8.23x</span><span style="color:#34b4ff">1.86x</span><span style="color:#c017b4">10.53x</span><span style="color:#913ef8">4.45x</span></div>
+  <div class="stg">
+    <canvas id="cv" width="400" height="210"></canvas>
+    <div class="pw" id="pw"><div style="font-size:10px;color:#94a3b8">পরেরটা ফাটবে</div><b id="pv" style="color:#38bdf8;font-size:16px">2.45x</b></div>
+    <div class="hud"><div class="ml" id="mt">1.00x</div><div class="sb" id="sm">WAITING...</div></div>
+    <div style="position:absolute;right:9px;bottom:7px;background:#000a;padding:2px 8px;border-radius:99px;font-size:11px">🐱🐶 990</div>
+  </div>
+  <div class="bp"><div class="br"><div><div class="ab"><button onclick="cb(1,-10)">−</button><span id="a1">10.00</span><button onclick="cb(1,10)">+</button></div><div class="pr"><button onclick="sb(1,100)">100</button><button onclick="sb(1,200)">200</button><button onclick="sb(1,500)">500</button><button onclick="sb(1,1000)">1,000</button></div></div><button class="mb" id="b1" onclick="tb(1)">Bet<span>10.00 BDT</span></button></div></div>
+  <div class="bp"><div class="br"><div><div class="ab"><button onclick="cb(2,-10)">−</button><span id="a2">10.00</span><button onclick="cb(2,10)">+</button></div><div class="pr"><button onclick="sb(2,100)">100</button><button onclick="sb(2,200)">200</button><button onclick="sb(2,500)">500</button><button onclick="sb(2,1000)">1,000</button></div></div><button class="mb" id="b2" onclick="tb(2)">Bet<span>10.00 BDT</span></button></div></div>
+  <div class="ft">
+    <div style="display:flex;justify-content:space-between"><div><b style="color:#fff" id="ac">1991</b>/2208 Bets</div><div style="text-align:right"><b style="color:#fff" id="wt">16,297.51</b> Total win BDT<div id="pf" style="color:#4ade80;font-weight:700">Profit: +0.00 BDT</div></div></div>
+    <div class="bh"><span>Player</span><span>Bet BDT</span><span>X</span><span>Win BDT</span></div><div class="bl" id="bl"></div>
+  </div>
+</section>
+</div>
+<div class="mod hide" id="lMod"><div class="mbox"><h3>MELBET লগইন</h3><input id="ph" placeholder="নম্বর লিখুন"><input type="password" id="ps" placeholder="পাসওয়ার্ড লিখুন"><div class="acts"><button style="background:#333;color:#fff" onclick="closeM('lMod')">বাতিল</button><button style="background:#facc15;color:#111" onclick="login()">Log in</button></div></div></div>
+<div class="mod hide" id="dMod"><div class="mbox"><h3>ডিপোজিট (BDT)</h3><input type="number" id="da" placeholder="ইচ্ছামতো অ্যামাউন্ট লিখুন"><div class="acts"><button style="background:#333;color:#fff" onclick="closeM('dMod')">বাতিল</button><button style="background:#22c55e;color:#052e16" onclick="dep()">Deposit</button></div></div></div>
+<script>
+let lg=0,bal=0,st="W",m=1,cr=2.45,qc=null,pr=0,lt=0,ra=0,tt=null,on=0,ac=1991,tw=16297.51,lp=[];
+const bt={1:{a:10,q:0,c:0,p:0,t:0},2:{a:10,q:0,c:0,p:0,t:0}},cv=document.getElementById("cv"),cx=cv.getContext("2d"),mt=document.getElementById("mt"),sm=document.getElementById("sm"),pv=document.getElementById("pv"),ts=document.getElementById("tst");
+function msg(t,tp=""){ts.textContent=t;ts.className="tst on "+tp;clearTimeout(tt);tt=setTimeout(()=>ts.classList.remove("on"),2200)}
+function openM(id){document.getElementById(id).classList.remove("hide")}function closeM(id){document.getElementById(id).classList.add("hide")}
+function sync(){hBal.textContent=bal.toFixed(2);document.getElementById("bal").textContent=bal.toFixed(2)}
+function login(){if(ph.value.trim()==="01743646521"&&ps.value.trim()==="Nayem321"){lg=1;closeM("lMod");gBox.classList.add("hide");uBox.classList.remove("hide");sync();msg("লগইন সফল হয়েছে")}else msg("সঠিক নম্বর ও পাসওয়ার্ড দিন","warn")}
+function dep(){let v=+da.value;if(v>0){bal+=v;sync();da.value="";closeM("dMod");msg(`ডিপোজিট সফল • +${v.toFixed(2)} BDT`)}else msg("সঠিক অ্যামাউন্ট দিন","warn")}
+function wip(){msg("কাজ চলমান আছে","warn")}
+function goCrash(){if(!lg){msg("আগে লগইন করুন","warn");openM("lMod");return}v1.classList.add("hide");v2.classList.remove("hide");if(!on){on=1;wait()}}
+function back(){v2.classList.add("hide");v1.classList.remove("hide");sync()}
+pw.ondblclick=()=>{let v=prompt("পরের সিগনাল কত?",cr);if(v&&+v>1.01){qc=+v;if(st=="E"){cr=qc;qc=null;pv.textContent=cr.toFixed(2)+"x"}}};
+function seed(){ac=1991;tw=16297.51;const n=["j***9","j***7","3***8","g***i","3***f","g***j","n***2","j***5"],v=[9685,9424,6731,6295,5811,5385,4842,4039];lp=n.map((x,i)=>({n:x,b:v[i],k:0,x:0,w:0}));rp()}
+function rp(){document.getElementById("ac").textContent=ac;document.getElementById("wt").textContent=tw.toFixed(2);bl.innerHTML=lp.map(p=>`<div class="bi ${p.k?"ok":""}"><div>🦊 ${p.n}</div><div>${p.b.toFixed(2)}</div><div style="color:#38bdf8;font-weight:700">${p.k?p.x.toFixed(2)+"x":""}</div><div>${p.k?p.w.toFixed(2):""}</div></div>`).join("")}
+function sb(i,v){let b=bt[i];if(b.q||b.c||b.p)return;b.a=Math.max(10,v);document.getElementById("a"+i).textContent=b.a.toFixed(2);rb(i)}
+function cb(i,d){sb(i,bt[i].a+d)}
+function rb(i){let b=bt[i],e=document.getElementById("b"+i);e.className="mb";if(b.c&&!b.t){e.classList.add("co");e.innerHTML=`Take Win<span>${(b.a*m).toFixed(2)} BDT</span>`}else if(b.t){e.classList.add("lk");e.innerHTML=`Taken<span>Locked</span>`}else if(b.q){e.classList.add("cn");e.innerHTML=`Cancel<span>${b.a.toFixed(2)} BDT</span>`}else if(b.p&&st=="F"){e.classList.add("lk");e.innerHTML=`Placed<span>Wait</span>`}else e.innerHTML=`Bet<span>${b.a.toFixed(2)} BDT</span>`}
+function tb(i){let b=bt[i];if(b.c&&!b.t){let w=b.a*m,p=Math.max(0,w-b.a);bal+=w;b.c=0;b.t=1;tw+=w;pf.textContent=`Profit: +${p.toFixed(2)} BDT`;sync();rp();rb(i);msg(`Take Win • Win: ${w.toFixed(2)} | Profit: +${p.toFixed(2)} BDT`,"win");return}if(b.t||b.p)return;if(b.q){b.q=b.p=0;rb(i);return}if(bal<b.a){msg("ব্যালেন্স নেই! Deposit করুন","warn");openM("dMod");return}b.p=1;if(st=="F"){bal-=b.a;b.c=1;sync()}else b.q=1;rb(i);msg(`Bet Successful • Bet Amount: ${b.a.toFixed(2)} BDT`)}
+function drw(p,f){let w=cv.width,h=cv.height;cx.clearRect(0,0,w,h);let g=cx.createRadialGradient(50,h-20,10,w/2,h/2,w);g.addColorStop(0,"#241136");g.addColorStop(1,"#07070b");cx.fillStyle=g;cx.fillRect(0,0,w,h);for(let i=0;i<24;i++){let a=ra+i*.09;cx.beginPath();cx.moveTo(25,h-12);cx.lineTo(25+Math.cos(a)*500,h-12-Math.sin(a)*500);cx.lineTo(25+Math.cos(a+.04)*500,h-12-Math.sin(a+.04)*500);cx.fillStyle="#ffffff08";cx.fill()}if(f)return;let ep=Math.max(.18,p),ex=22+ep*220,ey=h-12-Math.pow(ep,1.15)*135,cpx=22+(ex-22)*.68;cx.beginPath();cx.moveTo(22,h-12);cx.quadraticCurveTo(cpx,h-12,ex,ey);cx.lineTo(ex,h-12);cx.fillStyle="#e5193744";cx.fill();cx.beginPath();cx.moveTo(22,h-12);cx.quadraticCurveTo(cpx,h-12,ex,ey);cx.strokeStyle="#ff1e42";cx.lineWidth=4;cx.stroke();cx.save();cx.translate(ex+6,ey-7);cx.rotate(-.16);let fl=12+Math.sin(ra*45)*5;let fg=cx.createLinearGradient(-26,0,-26-fl,0);fg.addColorStop(0,"#fff3a1");fg.addColorStop(.5,"#ff7b00");fg.addColorStop(1,"transparent");cx.fillStyle=fg;cx.beginPath();cx.moveTo(-25,0);cx.lineTo(-25-fl,-5);cx.lineTo(-25-fl*1.2,0);cx.lineTo(-25-fl,5);cx.fill();cx.fillStyle="#dc143c";cx.beginPath();cx.moveTo(-26,-11);cx.lineTo(-16,-3);cx.lineTo(18,-4);cx.quadraticCurveTo(28,-3,28,3);cx.lineTo(14,7);cx.lineTo(-22,7);cx.closePath();cx.fill();cx.fillStyle="#b91c1c";cx.beginPath();cx.moveTo(-6,2);cx.lineTo(7,13);cx.lineTo(14,12);cx.lineTo(4,2);cx.fill();cx.fillStyle="#38bdf8";cx.beginPath();cx.ellipse(13,-1,5,2.2,0,0,7);cx.fill();cx.fillStyle="#facc15";cx.fillRect(-10,-1,16,2.2);cx.strokeStyle="#f8fafc";cx.lineWidth=2.5;let bl=Math.sin(ra*42)*11;cx.beginPath();cx.moveTo(29,-bl);cx.lineTo(29,bl);cx.stroke();cx.restore()}
+function wait(){st="W";m=1;pr=0;[1,2].forEach(i=>{bt[i]={a:bt[i].a,q:0,c:0,p:0,t:0};rb(i)});seed();pv.textContent=cr.toFixed(2)+"x";mt.classList.remove("fl");mt.textContent="1.00x";sm.textContent="WAITING...";drw(.08,0);setTimeout(fly,2800)}
+function fly(){st="F";sm.textContent="";lt=performance.now();[1,2].forEach(i=>{if(bt[i].q&&bal>=bt[i].a){bal-=bt[i].a;bt[i].q=0;bt[i].c=1}rb(i)});sync();requestAnimationFrame(lpFn)}
+function lpFn(n){if(st!="F")return;let dt=Math.min(.05,(n-lt)/1e3);lt=n;ra+=dt*.2;pr=Math.min(1,pr+dt*.05);m+=dt*(.13+m*.04);let cd=lp.filter(p=>!p.k&&m>=1.12);if(cd.length&&Math.random()<.2){let p=cd[Math.floor(Math.random()*cd.length)];p.k=1;p.x=Math.max(1.12,m-.05);p.w=p.b*p.x;ac=Math.max(850,ac-8);tw+=p.w;rp()}if(m>=cr){st="E";m=cr;mt.classList.add("fl");mt.textContent=m.toFixed(2)+"x";sm.textContent="FLEW AWAY!";drw(pr,1);[1,2].forEach(i=>{bt[i].c=0;rb(i)});let s=document.createElement("span");s.style.color=m>=2?"#a855f7":"#34b4ff";s.textContent=m.toFixed(2)+"x";hb.prepend(s);if(hb.children.length>6)hb.lastChild.remove();let pl=[1.45,2.45,3.45,5.8,1.85,11.2,2.75];cr=qc||pl[Math.floor(Math.random()*pl.length)];qc=null;pv.textContent=cr.toFixed(2)+"x";setTimeout(wait,2500);return}mt.textContent=m.toFixed(2)+"x";[1,2].forEach(i=>{if(bt[i].c)rb(i)});drw(pr,0);requestAnimationFrame(lpFn)}
+</script>
+</body>
+</html>
